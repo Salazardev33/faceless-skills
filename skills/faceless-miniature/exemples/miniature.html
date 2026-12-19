@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><style>
+  /* Exemple de miniature 1280x720 : photo plein cadre, dégradé, texte énorme, flèche. */
+  body { margin:0; width:1280px; height:720px; overflow:hidden; background:#0b0d12; position:relative; font-family:Archivo }
+  .photo { position:absolute; inset:0; background:url(../photos/photo-1.jpg) center/cover; filter:contrast(1.15) saturate(1.2) }
+  .ombre { position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 42%, rgba(0,0,0,0) 70%) }
+  .texte { position:absolute; left:60px; top:110px; width:640px; color:#fff; font-weight:800; font-size:132px; line-height:.95;
+           text-transform:uppercase; letter-spacing:-.02em; text-shadow:0 6px 0 #000, 0 0 30px rgba(0,0,0,.6) }
+  .texte b { color:#ffd53d; font-weight:800 }
+  svg { position:absolute; left:640px; top:300px; width:260px }
+</style></head><body>
+  <div class="photo"></div>
+  <div class="ombre"></div>
+  <div class="texte">Personne <b>n'y va</b></div>
+  <svg viewBox="0 0 260 160"><path d="M10 40 C 90 10, 170 30, 220 110" fill="none" stroke="#ff2d2d" stroke-width="18" stroke-linecap="round"/><path d="M180 110 L230 130 L235 75" fill="none" stroke="#ff2d2d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</body></html>

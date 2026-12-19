@@ -1,0 +1,8 @@
+{
+  "name": "faceless-studio",
+  "description": "Le pack Faceless : monter des vidéos YouTube sans visage avec Claude Code.",
+  "owner": { "name": "Faceless" },
+  "plugins": [
+    { "name": "faceless", "source": "./", "description": "Idées, scripts, montage automatique, miniatures, Shorts et publication pour YouTube faceless." }
+  ]
+}

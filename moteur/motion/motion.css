@@ -1,0 +1,80 @@
+@font-face{font-family:'Bebas Neue';font-weight:400;src:url(../fonts/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:800;src:url(../fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:'Playfair Display';font-weight:700;src:url(../fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(../fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:600;src:url(../fonts/oswald-latin-600-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:600;src:url(../fonts/archivo-latin-600-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(../fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Serif4;font-weight:600;src:url(../fonts/source-serif-4-latin-600-normal.woff2)}
+@font-face{font-family:Serif4;font-weight:700;src:url(../fonts/source-serif-4-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-weight:500}
+.clair{--bg:#fff;--ink:#12151c;--soft:#667085;--line:#dfe3ea;--acc:#d92638;--acc2:#12151c;--on:#fff;--head:Archivo;--hw:800}
+.nuit{--bg:#0b1730;--ink:#f2f6ff;--soft:#93a5c8;--line:#24365c;--acc:#ffc53d;--acc2:#6ea8ff;--on:#0b1730;--head:Archivo;--hw:800}
+.documentaire{--bg:#191c1a;--ink:#f1f0ea;--soft:#a3a89f;--line:#3a3f3a;--acc:#e8803a;--acc2:#8fb3a3;--on:#191c1a;--head:Serif4;--hw:700}
+.finance{--bg:#06291f;--ink:#f0fff8;--soft:#8dbcaa;--line:#17493a;--acc:#63e6a5;--acc2:#f4d35e;--on:#06291f;--head:Inter;--hw:700}
+/* Zone utile : le bas reste libre pour les sous-titres. */
+.safe{position:absolute;left:140px;right:140px;top:110px;bottom:230px;display:flex;flex-direction:column;justify-content:center}
+.full{bottom:110px}
+.h{font-family:var(--head);font-weight:var(--hw);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.soft{color:var(--soft)}.acc{color:var(--acc)}
+.sub{font-size:46px;line-height:1.3;color:var(--soft)}
+.in{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fade .4s ease both}
+.wipe{animation:wipe .6s cubic-bezier(.65,0,.2,1) both}
+.growx{transform-origin:0 50%;animation:growx .8s cubic-bezier(.3,.9,.2,1) both}
+.growy{transform-origin:50% 100%;animation:growy .8s cubic-bezier(.3,.9,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.t-titre .h{font-size:var(--fs)}
+.t-titre .bar{width:150px;height:14px;background:var(--acc);margin-bottom:46px}
+.t-titre .sub{margin-top:34px;max-width:1300px}
+.t-chiffre{align-items:center;text-align:center}
+.t-chiffre .num{font-size:var(--fs);font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.t-chiffre .lab{font-size:60px;font-weight:700;margin-top:26px;max-width:1300px;text-wrap:balance}
+.t-citation{padding-left:70px}
+.t-citation:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:12px;background:var(--acc);transform-origin:50% 0;animation:growy .6s both}
+.t-citation .h{font-size:var(--fs);line-height:1.16}
+.t-citation .sub{margin-top:40px}
+.headline{font-size:62px;margin-bottom:54px}
+.t-liste .row{display:flex;align-items:center;gap:44px;padding:var(--pad) 0;border-top:3px solid var(--line);font-size:var(--fs);font-weight:700}
+.t-liste .row:last-child{border-bottom:3px solid var(--line)}
+.t-liste .n{font-family:var(--head);font-weight:var(--hw);color:var(--acc);min-width:90px;font-variant-numeric:tabular-nums}
+.t-barres .row{display:grid;grid-template-columns:430px 1fr;align-items:center;gap:36px;margin:18px 0}
+.t-barres .lab{font-size:44px;font-weight:700;text-align:right;line-height:1.1}
+.t-barres .track{display:flex;align-items:center;gap:26px;height:var(--bh)}
+.t-barres .fill{height:100%;background:var(--acc2)}
+.t-barres .top .fill{background:var(--acc)}
+.t-barres .val{font-family:var(--head);font-weight:var(--hw);font-size:54px;white-space:nowrap}
+.t-courbe svg{width:1640px;height:600px;overflow:visible}
+.t-courbe text{font-family:Inter;font-weight:700;font-size:34px;fill:var(--soft)}
+.t-courbe .v{fill:var(--ink);font-size:44px}.t-courbe .v.last{fill:var(--acc);font-size:64px}
+.t-versus .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.t-versus .col{padding:64px 56px;min-height:470px;display:flex;flex-direction:column;justify-content:center;border:4px solid var(--line)}
+.t-versus .col+.col{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.t-versus .h{font-size:78px}
+.t-versus .d{font-size:44px;line-height:1.3;margin-top:28px;opacity:.85}
+.t-frise .line{height:8px;background:var(--acc)}
+.t-frise .cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:30px;margin-top:-22px}
+.t-frise .dot{width:36px;height:36px;border-radius:50%;background:var(--bg);border:9px solid var(--acc)}
+.t-frise .h{font-size:76px;margin-top:40px}
+.t-frise .d{font-size:38px;line-height:1.28;margin-top:16px;color:var(--soft);padding-right:16px}
+.back{position:absolute;inset:0;overflow:hidden}
+.own .count{font-variant-numeric:tabular-nums}
+/* Format vertical des extraits courts. */
+#stage.v{width:1080px;height:1920px}
+.v .safe{left:70px;right:70px;top:260px;bottom:700px}.v .full{bottom:700px}
+.v .headline{font-size:68px}
+.v .t-chiffre .lab{font-size:56px}
+.v .t-barres .row{grid-template-columns:1fr;gap:12px;margin:22px 0}.v .t-barres .lab{text-align:left}
+.v .t-courbe svg{width:940px;height:344px}.v .t-courbe text{font-size:54px}.v .t-courbe .v{font-size:66px}.v .t-courbe .v.last{font-size:88px}
+.v .t-versus .cols{grid-template-columns:1fr;gap:36px}.v .t-versus .col{min-height:0;padding:48px}
+.v .t-frise .line{display:none}.v .t-frise .cols{grid-auto-flow:row;grid-auto-rows:auto;margin-top:0;gap:34px}.v .t-frise .cols>div{padding-left:72px;position:relative}.v .t-frise .dot{position:absolute;left:0;top:18px}.v .t-frise .h{margin-top:0}

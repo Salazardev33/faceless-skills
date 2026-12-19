@@ -1,0 +1,7 @@
+{
+  "name": "faceless",
+  "description": "Studio YouTube faceless dans Claude Code : idées, scripts, montage automatique (voix, plans, animations, sous-titres, musique), miniatures, Shorts et publication.",
+  "author": { "name": "Faceless" },
+  "license": "Proprietary",
+  "keywords": ["youtube", "faceless", "montage", "video", "ffmpeg"]
+}
