@@ -153,13 +153,13 @@ const COMMANDES = {
   /** Remplace un mot mal entendu partout (ponctuation gardée). */
   async corriger() {
     const d = dossierArg(), [, avant, apres] = args;
-    if (!avant || apres == null) throw new Oups('Usage : corriger DOSSIER "mot faux" "mot juste"');
+    if (!avant || apres == null) throw new Oups('Usage : corriger DOSSIER "mot faux" "mot juste"  (majuscules comprises : « A » ne touche pas « a »)');
     const words = await lireJson(path.join(d, "mots.json")), B = await lireJson(path.join(d, "morceaux.json"));
     const bare = (s) => s.replace(/^[«"“(]+|[.,;:!?…»"”)]+$/g, "");
     const seq = avant.split(/\s+/), rep = apres.split(/\s+/);
     let n = 0;
     for (let i = 0; i + seq.length <= words.length; i++) {
-      if (!seq.every((x, k) => bare(words[i + k].w).toLowerCase() === x.toLowerCase())) continue;
+      if (!seq.every((x, k) => bare(words[i + k].w) === x)) continue;
       const lead = words[i].w.match(/^[«"“(]+/)?.[0] ?? "", tail = words[i + seq.length - 1].w.match(/[.,;:!?…»"”)]+$/)?.[0] ?? "";
       const s = words[i].s, e = words[i + seq.length - 1].e, step = (e - s) / rep.length;
       words.splice(i, seq.length, ...rep.map((w, k) => ({ w: (k === 0 ? lead : "") + w + (k === rep.length - 1 ? tail : ""), s: s + k * step, e: s + (k + 1) * step })));
